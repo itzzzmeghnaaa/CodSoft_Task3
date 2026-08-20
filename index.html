@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="container">
+        <header>
+            <div class="header-content glass-panel">
+                <h1><i class="fas fa-wallet"></i> Expense Tracker</h1>
+                <div class="header-controls">
+                    <div class="currency-selector glass-panel">
+                        <label for="currency-select">Currency:</label>
+                        <select id="currency-select">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="JPY">JPY (¥)</option>
+                            <option value="CAD">CAD ($)</option>
+                            <option value="AUD">AUD ($)</option>
+                        </select>
+                    </div>
+                    <button id="theme-toggle" class="theme-btn glass-panel" aria-label="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="summary-cards">
+            <div class="card balance glass-panel">
+                <h3><i class="fas fa-chart-line"></i> Balance</h3>
+                <p id="balance-amount">₹0.00</p>
+            </div>
+            <div class="card income glass-panel">
+                <h3><i class="fas fa-arrow-up"></i> Total Income</h3>
+                <p id="income-amount">₹0.00</p>
+            </div>
+            <div class="card expense glass-panel">
+                <h3><i class="fas fa-arrow-down"></i> Total Expense</h3>
+                <p id="expense-amount">₹0.00</p>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <section class="add-transaction glass-panel">
+                <h2>Add Transaction</h2>
+                <form id="transaction-form">
+                    <input type="hidden" id="edit-index" value="-1">
+                    <div class="form-group">
+                        <label for="type">Type</label>
+                        <select id="type" required>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <!-- Options populated by JS based on Type -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" step="0.01" min="0.01" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" placeholder="Description (optional)">
+                    </div>
+                    <button type="submit" id="submit-btn" class="btn">Add Transaction</button>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Cancel Edit</button>
+                </form>
+            </section>
+
+            <section class="transaction-history glass-panel">
+                <div class="history-header">
+                    <h2>Transaction History</h2>
+                    <div class="filter-group">
+                        <label for="filter-category">Filter:</label>
+                        <select id="filter-category">
+                            <option value="All">All Categories</option>
+                            <optgroup label="Expenses">
+                                <option value="Food">Food</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Health">Health</option>
+                            </optgroup>
+                            <optgroup label="Income">
+                                <option value="Salary">Salary</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Investments">Investments</option>
+                                <option value="Gifts">Gifts</option>
+                            </optgroup>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="transaction-list-container">
+                    <ul id="transaction-list">
+                        <!-- Transactions will be added here dynamically -->
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
